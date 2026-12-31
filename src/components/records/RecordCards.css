@@ -1,0 +1,64 @@
+.record-cards {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-cards li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* The whole card is one button, so any tap on it opens the deed. */
+.record-card {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 12px 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.record-card:active {
+  background: var(--soft);
+}
+
+.record-card__top {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.record-card__zone b {
+  color: var(--link);
+}
+
+.record-card__zone small {
+  font-size: 13px;
+}
+
+.record-card__area {
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+/* Two lines of the description at most; the deed shows it whole. */
+.record-card__description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 4px;
+  color: var(--body);
+  text-align: right;
+}
+
+.record-cards__empty {
+  padding: 12px 0;
+}

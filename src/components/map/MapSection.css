@@ -17,3 +17,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phones: the three measure buttons share one row */
+@media (max-width: 600px) {
+  .map-section__measures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .map-section__measures .button {
+    padding: 6px 8px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}

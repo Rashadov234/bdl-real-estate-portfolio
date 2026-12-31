@@ -1,0 +1,31 @@
+.sort-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Same look as the filters above it */
+.sort-control label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sort-control select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+  font-size: 16px;
+}
+
+.sort-control .button {
+  padding-inline: 16px;
+}

@@ -280,6 +280,26 @@
     "ar": "الوصف"
   },
   {
+    "key": "records.sortBy",
+    "en": "Sort by",
+    "ar": "ترتيب حسب"
+  },
+  {
+    "key": "records.descending",
+    "en": "Descending",
+    "ar": "تنازلي"
+  },
+  {
+    "key": "records.ascending",
+    "en": "Ascending",
+    "ar": "تصاعدي"
+  },
+  {
+    "key": "records.cardShares",
+    "en": "{shares} of {total} shares",
+    "ar": "{shares} من {total} سهم"
+  },
+  {
     "key": "records.noMatch",
     "en": "No records match. Try a shorter search or reset the filters.",
     "ar": "لا سجلات مطابقة. جرّب بحثاً أقصر أو أعد ضبط الفلاتر."

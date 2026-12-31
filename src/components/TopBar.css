@@ -15,5 +15,8 @@
 }
 
 .top-bar a {
+  /* A finger-sized tap area that does not make the bar taller */
+  margin-block: -10px;
+  padding: 10px 12px;
   color: #fff;
 }

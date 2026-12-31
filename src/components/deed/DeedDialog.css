@@ -72,8 +72,28 @@
 }
 
 @media (max-width: 480px) {
+  .deed__body {
+    padding: 16px 16px 18px;
+  }
+
+  .deed__body h3 {
+    font-size: 22px;
+  }
+
   .deed__figures {
     grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* "13,201,138 m²" stays on one line */
+  .deed__figures b {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .deed__description {
+    font-size: 16px;
+    line-height: 1.8;
   }
 
   .deed__figures > div:last-child {

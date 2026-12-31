@@ -46,7 +46,7 @@
 }
 
 /* The Arabic description */
-.records-table td[dir='rtl'] {
+.records-table td[dir="rtl"] {
   min-width: 250px;
   text-align: right;
 }
@@ -70,52 +70,4 @@
   text-underline-offset: 3px;
 }
 
-/* Phones: each record becomes a block with one line per column */
-@media (max-width: 600px) {
-  .records-table thead {
-    display: none;
-  }
-
-  .records-table tr {
-    display: grid;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .records-table td,
-  .records-table td.records-table__number {
-    display: flow-root;
-    padding-block: 3px;
-    padding-inline: 8.2em 0;
-    border: 0;
-    text-align: start;
-    white-space: normal;
-  }
-
-  .records-table td::before {
-    content: attr(data-label);
-    float: inline-start;
-    width: 8em;
-    margin-inline-start: -8.2em;
-    color: var(--muted);
-  }
-
-  .records-table td small {
-    display: inline;
-    margin-inline-start: 6px;
-  }
-
-  .records-table td:empty {
-    display: none;
-  }
-
-  .records-table td[dir='rtl'] {
-    min-width: 0;
-    padding-inline: 0;
-    text-align: right;
-  }
-
-  .records-table td[dir='rtl']::before {
-    display: none;
-  }
-}
+/* Phones see RecordCards instead of this table. */
