@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useElementWidth } from '../../hooks/useElementWidth.js';
 import { clamp } from '../../utils/clamp.js';
-import { TEXT } from '../../i18n/text.js';
+import { t } from '../../i18n/text.js';
 import MapTooltip from './MapTooltip.jsx';
 import { drawMap } from './drawMap.js';
 import {
@@ -168,7 +168,7 @@ export default function LebanonMap({ portfolio, measure, selection, onSelectionC
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label={TEXT.map.canvasLabel}
+        aria-label={t('map.canvasLabel')}
         style={{ height, cursor: isClickable ? 'pointer' : 'default' }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}

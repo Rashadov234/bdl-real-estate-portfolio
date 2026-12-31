@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { clamp } from '../../utils/clamp.js';
 import { placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
-import { formatArea, formatNumber, formatRecordCount } from '../../utils/format.js';
+import { t } from '../../i18n/text.js';
+import { formatBuiltNote, formatLandNote, formatRecordCount } from '../../utils/format.js';
 import { sumBuiltArea, sumLandArea } from '../../utils/recordTotals.js';
 import './MapTooltip.css';
 
@@ -16,11 +16,11 @@ function Totals({ records }) {
       <br />
       {formatRecordCount(records.length)}
       <br />
-      {TEXT.landNote(formatArea(sumLandArea(records)))}
+      {formatLandNote(sumLandArea(records))}
       {builtArea > 0 && (
         <>
           <br />
-          {TEXT.builtNote(formatNumber(builtArea))}
+          {formatBuiltNote(builtArea)}
         </>
       )}
     </>
@@ -44,7 +44,7 @@ function TooltipContent({ portfolio, shape, showsGovernorate }) {
       <>
         <b>{placeName(shape)}</b>
         <br />
-        {TEXT.map.noRecords}
+        {t('map.noRecords')}
       </>
     );
   }
@@ -52,7 +52,7 @@ function TooltipContent({ portfolio, shape, showsGovernorate }) {
   return (
     <>
       <b>{placeName(shape)}</b>
-      {`${TEXT.units.listSeparator}${placeName(governorate)}`}
+      {`${t('units.listSeparator')}${placeName(governorate)}`}
       <Totals records={shape.records} />
     </>
   );

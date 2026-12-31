@@ -2,13 +2,22 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { AR } from './src/i18n/ar.js';
-import { EN } from './src/i18n/en.js';
 
-const PAGES = [
-  { language: 'en', direction: 'ltr', text: EN },
-  { language: 'ar', direction: 'rtl', text: AR },
-];
+function readJson(path) {
+  return JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+}
+
+// One page per row of src/content/languages.json, with its title and description from
+// src/content/translations.json.
+const translations = readJson('./src/content/translations.json');
+const translate = (key, language) => translations.find((row) => row.key === key)[language];
+
+const PAGES = readJson('./src/content/languages.json').map(({ code, direction }) => ({
+  language: code,
+  direction,
+  title: translate('page.title', code),
+  description: translate('page.description', code),
+}));
 
 function escapeHtml(text) {
   return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -26,13 +35,13 @@ function languagePages() {
     // After the build has written its files, so that dist/index.html is final.
     writeBundle({ dir }) {
       const html = readFileSync(join(dir, 'index.html'), 'utf8');
-      PAGES.forEach(({ language, direction, text }) => {
+      PAGES.forEach(({ language, direction, title, description }) => {
         const source = html
           .replace('<html lang="en">', `<html lang="${language}" dir="${direction}">`)
-          .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(text.page.title)}</title>`)
+          .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
           .replace(
             /(<meta\s+name="description"\s+content=")[^"]*"/,
-            `$1${escapeHtml(text.page.description)}"`,
+            `$1${escapeHtml(description)}"`,
           );
         mkdirSync(join(dir, language), { recursive: true });
         writeFileSync(join(dir, language, 'index.html'), source);

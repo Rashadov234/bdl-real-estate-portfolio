@@ -1,0 +1,26 @@
+[
+  {
+    "id": "teal",
+    "hex": "#0c9fc1"
+  },
+  {
+    "id": "amber",
+    "hex": "#e0a030"
+  },
+  {
+    "id": "navy",
+    "hex": "#1e3a5f"
+  },
+  {
+    "id": "green",
+    "hex": "#7aa02c"
+  },
+  {
+    "id": "red",
+    "hex": "#c25b5b"
+  },
+  {
+    "id": "purple",
+    "hex": "#8a76c9"
+  }
+]

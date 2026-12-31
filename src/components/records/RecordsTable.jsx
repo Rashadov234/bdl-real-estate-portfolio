@@ -1,5 +1,5 @@
 import { OTHER_LANGUAGE, otherPlaceName, placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
+import { t } from '../../i18n/text.js';
 import { formatNumber } from '../../utils/format.js';
 import { RECORD_COLUMNS } from './recordColumns.js';
 import './RecordsTable.css';
@@ -88,7 +88,7 @@ export default function RecordsTable({ records, sort, onSortChange, onOpenRecord
           {records.length === 0 && (
             <tr>
               <td colSpan={RECORD_COLUMNS.length}>
-                {TEXT.records.noMatch}
+                {t('records.noMatch')}
               </td>
             </tr>
           )}

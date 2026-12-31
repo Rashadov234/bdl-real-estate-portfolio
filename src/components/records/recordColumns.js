@@ -1,46 +1,30 @@
-import { placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
+import { placeName } from "../../i18n/language.js";
+import { t } from "../../i18n/text.js";
 
-const { columns } = TEXT.records;
-
-// The columns of the "All Records" table, in order.
+// The columns of the "All Records" table, in order. Labels are the translations
+// "records.columns.<key>".
 // Numbers sort from largest to smallest first, text in alphabetical order.
-export const RECORD_COLUMNS = [
+const COLUMNS = [
   {
-    key: 'governorate',
-    label: columns.governorate,
+    key: "governorate",
     getSortValue: (record) => placeName(record.governorate),
   },
+  { key: "district", getSortValue: (record) => placeName(record.district) },
+  { key: "zone", getSortValue: (record) => placeName(record.zone) },
+  { key: "parcel", getSortValue: (record) => record.parcel },
+  { key: "section", getSortValue: (record) => record.section },
+  { key: "type", getSortValue: (record) => placeName(record.type) },
+  { key: "lotArea", getSortValue: (record) => record.lotArea, isNumber: true },
   {
-    key: 'district',
-    label: columns.district,
-    getSortValue: (record) => placeName(record.district),
-  },
-  { key: 'zone', label: columns.zone, getSortValue: (record) => placeName(record.zone) },
-  { key: 'parcel', label: columns.parcel, getSortValue: (record) => record.parcel },
-  { key: 'section', label: columns.section, getSortValue: (record) => record.section },
-  { key: 'type', label: columns.type, getSortValue: (record) => placeName(record.type) },
-  {
-    key: 'lotArea',
-    label: columns.lotArea,
-    getSortValue: (record) => record.lotArea,
-    isNumber: true,
-  },
-  {
-    key: 'builtArea',
-    label: columns.builtArea,
+    key: "builtArea",
     getSortValue: (record) => record.builtArea,
     isNumber: true,
   },
-  {
-    key: 'shares',
-    label: columns.shares,
-    getSortValue: (record) => record.shares,
-    isNumber: true,
-  },
-  {
-    key: 'description',
-    label: columns.description,
-    getSortValue: (record) => record.description,
-  },
+  { key: "shares", getSortValue: (record) => record.shares, isNumber: true },
+  { key: "description", getSortValue: (record) => record.description },
 ];
+
+export const RECORD_COLUMNS = COLUMNS.map((column) => ({
+  ...column,
+  label: t(`records.columns.${column.key}`),
+}));

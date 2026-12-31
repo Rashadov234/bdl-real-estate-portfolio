@@ -1,0 +1,377 @@
+[
+  {
+    "key": "page.title",
+    "en": "Inside the central bank's vault",
+    "ar": "داخل خزنة المصرف المركزي"
+  },
+  {
+    "key": "page.description",
+    "en": "An interactive data story about the 1,260 properties Banque du Liban disclosed, compiled by Gherbal Initiative.",
+    "ar": "قصة بيانات تفاعلية عن العقارات الـ1,260 التي كشف عنها مصرف لبنان، جمعتها مبادرة غربال."
+  },
+  {
+    "key": "units.km2",
+    "en": "km²",
+    "ar": "كم²"
+  },
+  {
+    "key": "units.m2",
+    "en": "m²",
+    "ar": "م²"
+  },
+  {
+    "key": "units.listSeparator",
+    "en": ", ",
+    "ar": "، "
+  },
+  {
+    "key": "recordCount.zero",
+    "en": null,
+    "ar": "{count} سجل"
+  },
+  {
+    "key": "recordCount.one",
+    "en": "{count} record",
+    "ar": "سجل واحد"
+  },
+  {
+    "key": "recordCount.two",
+    "en": null,
+    "ar": "سجلان"
+  },
+  {
+    "key": "recordCount.few",
+    "en": null,
+    "ar": "{count} سجلات"
+  },
+  {
+    "key": "recordCount.many",
+    "en": null,
+    "ar": "{count} سجلاً"
+  },
+  {
+    "key": "recordCount.other",
+    "en": "{count} records",
+    "ar": "{count} سجل"
+  },
+  {
+    "key": "landNote",
+    "en": "{area} of land",
+    "ar": "{area} من الأراضي"
+  },
+  {
+    "key": "builtNote",
+    "en": "{area} m² built",
+    "ar": "{area} م² مبنية"
+  },
+  {
+    "key": "footballPitches",
+    "en": "{pitches} football pitches",
+    "ar": "{pitches} ملعب كرة قدم"
+  },
+  {
+    "key": "partOfFootballPitch",
+    "en": "{percent}% of a football pitch",
+    "ar": "{percent}% من ملعب كرة قدم"
+  },
+  {
+    "key": "hero.title",
+    "en": "What does Lebanon's central bank own?",
+    "ar": "ماذا يملك مصرف لبنان؟"
+  },
+  {
+    "key": "sectionNav.label",
+    "en": "Sections",
+    "ar": "الأقسام"
+  },
+  {
+    "key": "sectionNav.portfolio",
+    "en": "Portfolio",
+    "ar": "المحفظة"
+  },
+  {
+    "key": "sectionNav.keyFigures",
+    "en": "Key figures",
+    "ar": "أرقام بارزة"
+  },
+  {
+    "key": "sectionNav.records",
+    "en": "All Records",
+    "ar": "كل السجلات"
+  },
+  {
+    "key": "map.title",
+    "en": "Count the records, then weigh the land",
+    "ar": "عدد السجلات أولاً، ثم وزن الأراضي"
+  },
+  {
+    "key": "map.intro",
+    "en": "The map opens on the six governorates. Switch the measure to compare them. Click a governorate to see its districts, then a district to see its cadastral zones.",
+    "ar": "تفتح الخريطة على المحافظات الست. بدّل المقياس للمقارنة بينها. انقر على محافظة لرؤية أقضيتها، ثم على قضاء لرؤية مناطقه العقارية."
+  },
+  {
+    "key": "map.loadError",
+    "en": "The records could not be loaded. Reload the page to try again.",
+    "ar": "تعذّر تحميل السجلات. أعد تحميل الصفحة للمحاولة مجدداً."
+  },
+  {
+    "key": "map.canvasLabel",
+    "en": "Map of Lebanon coloured by governorate, with the chosen measure labelled. The list beside it has the same figures.",
+    "ar": "خريطة لبنان ملوّنة حسب المحافظة، وعلى كل منها قيمة المقياس المختار. القائمة بجانبها تعرض الأرقام نفسها."
+  },
+  {
+    "key": "map.lebanon",
+    "en": "Lebanon",
+    "ar": "لبنان"
+  },
+  {
+    "key": "map.breadcrumbSeparator",
+    "en": "›",
+    "ar": "‹"
+  },
+  {
+    "key": "map.noData",
+    "en": "None",
+    "ar": "لا شيء"
+  },
+  {
+    "key": "map.noRecords",
+    "en": "No records",
+    "ar": "لا سجلات"
+  },
+  {
+    "key": "map.districtSummary",
+    "en": "{district}: click a zone in the list to see its deeds.",
+    "ar": "{district}: انقر على منطقة في القائمة لرؤية سنداتها."
+  },
+  {
+    "key": "map.governorateSummary",
+    "en": "{governorate}: {records}. Click a district to go down to its zones.",
+    "ar": "{governorate}: {records}. انقر على قضاء للنزول إلى مناطقه."
+  },
+  {
+    "key": "portfolio.title",
+    "en": "How the portfolio splits",
+    "ar": "كيف تتوزع المحفظة"
+  },
+  {
+    "key": "portfolio.intro",
+    "en": "Four ways to divide the same 1,260 records. Click any bar to see those records in the full list.",
+    "ar": "أربع طرق لتقسيم السجلات الـ1,260 نفسها. انقر على أي شريط لرؤية تلك السجلات في القائمة الكاملة."
+  },
+  {
+    "key": "portfolio.recordsByGovernorate",
+    "en": "Records by governorate",
+    "ar": "السجلات حسب المحافظة"
+  },
+  {
+    "key": "portfolio.landByGovernorate",
+    "en": "Land area by governorate",
+    "ar": "مساحة الأراضي حسب المحافظة"
+  },
+  {
+    "key": "portfolio.recordsByType",
+    "en": "Records by type",
+    "ar": "السجلات حسب النوع"
+  },
+  {
+    "key": "portfolio.biggestZones",
+    "en": "Eight biggest zones by land area",
+    "ar": "أكبر ثماني مناطق من حيث مساحة الأراضي"
+  },
+  {
+    "key": "keyFigures.title",
+    "en": "Key figures",
+    "ar": "أرقام بارزة"
+  },
+  {
+    "key": "records.title",
+    "en": "All Records",
+    "ar": "كل السجلات"
+  },
+  {
+    "key": "records.intro",
+    "en": "Every record as Banque du Liban published it. Search in English or Arabic, sort by any column, click a row to see its deed.",
+    "ar": "كل السجلات كما نشرها مصرف لبنان. ابحث بالعربية أو الإنجليزية، رتّب حسب أي عمود، وانقر على صف لرؤية سنده."
+  },
+  {
+    "key": "records.search",
+    "en": "Search",
+    "ar": "بحث"
+  },
+  {
+    "key": "records.searchPlaceholder",
+    "en": "Zone, parcel, description",
+    "ar": "منطقة، قطعة، وصف"
+  },
+  {
+    "key": "records.governorate",
+    "en": "Governorate",
+    "ar": "المحافظة"
+  },
+  {
+    "key": "records.district",
+    "en": "District",
+    "ar": "القضاء"
+  },
+  {
+    "key": "records.type",
+    "en": "Type",
+    "ar": "النوع"
+  },
+  {
+    "key": "records.all",
+    "en": "All",
+    "ar": "الكل"
+  },
+  {
+    "key": "records.reset",
+    "en": "Reset",
+    "ar": "إعادة ضبط"
+  },
+  {
+    "key": "records.columns.governorate",
+    "en": "Governorate",
+    "ar": "المحافظة"
+  },
+  {
+    "key": "records.columns.district",
+    "en": "District",
+    "ar": "القضاء"
+  },
+  {
+    "key": "records.columns.zone",
+    "en": "Cadastral zone",
+    "ar": "المنطقة العقارية"
+  },
+  {
+    "key": "records.columns.parcel",
+    "en": "Parcel",
+    "ar": "القطعة"
+  },
+  {
+    "key": "records.columns.section",
+    "en": "Section",
+    "ar": "القسم"
+  },
+  {
+    "key": "records.columns.type",
+    "en": "Type",
+    "ar": "النوع"
+  },
+  {
+    "key": "records.columns.lotArea",
+    "en": "Lot area (m²)",
+    "ar": "مساحة القطعة (م²)"
+  },
+  {
+    "key": "records.columns.builtArea",
+    "en": "Built (m²)",
+    "ar": "المبني (م²)"
+  },
+  {
+    "key": "records.columns.shares",
+    "en": "Shares / 2,400",
+    "ar": "الأسهم / 2,400"
+  },
+  {
+    "key": "records.columns.description",
+    "en": "Description",
+    "ar": "الوصف"
+  },
+  {
+    "key": "records.noMatch",
+    "en": "No records match. Try a shorter search or reset the filters.",
+    "ar": "لا سجلات مطابقة. جرّب بحثاً أقصر أو أعد ضبط الفلاتر."
+  },
+  {
+    "key": "records.page",
+    "en": "Page {page} of {pageCount}",
+    "ar": "الصفحة {page} من {pageCount}"
+  },
+  {
+    "key": "records.previous",
+    "en": "Previous",
+    "ar": "السابق"
+  },
+  {
+    "key": "records.next",
+    "en": "Next",
+    "ar": "التالي"
+  },
+  {
+    "key": "deed.title",
+    "en": "{type} in {zone}",
+    "ar": "{type} في {zone}"
+  },
+  {
+    "key": "deed.parcel",
+    "en": "Parcel {parcel}",
+    "ar": "القطعة {parcel}"
+  },
+  {
+    "key": "deed.parcelWithSection",
+    "en": "Parcel {parcel}, section {section}",
+    "ar": "القطعة {parcel}، القسم {section}"
+  },
+  {
+    "key": "deed.wholeProperty",
+    "en": "whole property",
+    "ar": "كامل العقار"
+  },
+  {
+    "key": "deed.notListed",
+    "en": "Not listed",
+    "ar": "غير مذكورة"
+  },
+  {
+    "key": "deed.parcelArea",
+    "en": "parcel area",
+    "ar": "مساحة القطعة"
+  },
+  {
+    "key": "deed.builtArea",
+    "en": "built area",
+    "ar": "المساحة المبنية"
+  },
+  {
+    "key": "deed.shares",
+    "en": "shares, {ownership}",
+    "ar": "سهم، {ownership}"
+  },
+  {
+    "key": "deed.about",
+    "en": "About {size}.",
+    "ar": "نحو {size}."
+  },
+  {
+    "key": "deed.sharedParcel",
+    "en": "Other listed units share this parcel.",
+    "ar": "وحدات أخرى مدرجة تتشارك هذه القطعة."
+  },
+  {
+    "key": "deed.position",
+    "en": "{number} of {total}",
+    "ar": "{number} من {total}"
+  },
+  {
+    "key": "deed.previous",
+    "en": "Previous",
+    "ar": "السابق"
+  },
+  {
+    "key": "deed.next",
+    "en": "Next deed",
+    "ar": "السند التالي"
+  },
+  {
+    "key": "deed.close",
+    "en": "Close",
+    "ar": "إغلاق"
+  },
+  {
+    "key": "deed.illustration",
+    "en": "Illustration of a {type}",
+    "ar": "رسم توضيحي: {type}"
+  }
+]

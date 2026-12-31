@@ -1,4 +1,5 @@
 import { getGovernorateColor } from '../../constants/colors.js';
+import { MAP_LABEL_PLACEMENTS, getSetting } from '../../content/database.js';
 import { IS_ARABIC, placeName } from '../../i18n/language.js';
 import { clamp } from '../../utils/clamp.js';
 import { getDistrictColor } from './districtShading.js';
@@ -7,18 +8,8 @@ import { mapToCanvas } from './mapCamera.js';
 const LABEL_FONT = '700 14px Cairo, sans-serif';
 const LABEL_HEIGHT = 38;
 const LABEL_PADDING = 16;
-const MAX_DISTRICT_LABELS = 7;
+const MAX_DISTRICT_LABELS = getSetting('map.maxDistrictLabels');
 
-// Moves governorate labels off small or crowded places.
-// `side` puts the label beside the governorate, `gap` pixels away from its centre.
-const GOVERNORATE_LABEL_PLACEMENT = {
-  north: {},
-  'mount-lebanon': { shiftX: 8 },
-  beirut: { side: 'left', gap: 16 },
-  bekaa: { shiftX: 24, shiftY: -34 },
-  south: { side: 'left', gap: 10 },
-  nabatieh: { side: 'right', gap: 4 },
-};
 
 /** Resizes the canvas for sharp screens and clears it. */
 function prepareCanvas(canvas, { width, height }) {
@@ -119,7 +110,9 @@ function drawGovernorateLabels(context, options) {
     const value = measure.formatOnMap(measure.getValue(records));
     const width = getLabelWidth(context, placeName(governorate), value);
 
-    const { side, gap = 0, shiftX = 0, shiftY = 0 } = GOVERNORATE_LABEL_PLACEMENT[governorate.id];
+    // Moves the label off small or crowded places (src/content/map-label-placements.json).
+    // `side` puts it beside the governorate, `gap` pixels away from its centre.
+    const { side, gap, shiftX, shiftY } = MAP_LABEL_PLACEMENTS.get(governorate.id);
     let offsetX = shiftX;
     if (side === 'left') offsetX = -width / 2 - gap;
     if (side === 'right') offsetX = width / 2 + gap;

@@ -1,0 +1,107 @@
+[
+  {
+    "measureId": "records",
+    "step": 1,
+    "minValue": 0,
+    "labelEn": "1 to 9",
+    "labelAr": "1 إلى 9"
+  },
+  {
+    "measureId": "records",
+    "step": 2,
+    "minValue": 10,
+    "labelEn": "10 to 49",
+    "labelAr": "10 إلى 49"
+  },
+  {
+    "measureId": "records",
+    "step": 3,
+    "minValue": 50,
+    "labelEn": "50 to 99",
+    "labelAr": "50 إلى 99"
+  },
+  {
+    "measureId": "records",
+    "step": 4,
+    "minValue": 100,
+    "labelEn": "100 to 199",
+    "labelAr": "100 إلى 199"
+  },
+  {
+    "measureId": "records",
+    "step": 5,
+    "minValue": 200,
+    "labelEn": "200 or more",
+    "labelAr": "200 أو أكثر"
+  },
+  {
+    "measureId": "land",
+    "step": 1,
+    "minValue": 0,
+    "labelEn": "Under 0.05 km²",
+    "labelAr": "أقل من 0.05 كم²"
+  },
+  {
+    "measureId": "land",
+    "step": 2,
+    "minValue": 50000,
+    "labelEn": "0.05 to 0.25",
+    "labelAr": "0.05 إلى 0.25"
+  },
+  {
+    "measureId": "land",
+    "step": 3,
+    "minValue": 250000,
+    "labelEn": "0.25 to 1",
+    "labelAr": "0.25 إلى 1"
+  },
+  {
+    "measureId": "land",
+    "step": 4,
+    "minValue": 1000000,
+    "labelEn": "1 to 5",
+    "labelAr": "1 إلى 5"
+  },
+  {
+    "measureId": "land",
+    "step": 5,
+    "minValue": 5000000,
+    "labelEn": "Over 5 km²",
+    "labelAr": "أكثر من 5 كم²"
+  },
+  {
+    "measureId": "built",
+    "step": 1,
+    "minValue": 0,
+    "labelEn": "Under 1,000 m²",
+    "labelAr": "أقل من 1,000 م²"
+  },
+  {
+    "measureId": "built",
+    "step": 2,
+    "minValue": 1000,
+    "labelEn": "1,000 to 4,999",
+    "labelAr": "1,000 إلى 4,999"
+  },
+  {
+    "measureId": "built",
+    "step": 3,
+    "minValue": 5000,
+    "labelEn": "5,000 to 7,999",
+    "labelAr": "5,000 إلى 7,999"
+  },
+  {
+    "measureId": "built",
+    "step": 4,
+    "minValue": 8000,
+    "labelEn": "8,000 to 9,999",
+    "labelAr": "8,000 إلى 9,999"
+  },
+  {
+    "measureId": "built",
+    "step": 5,
+    "minValue": 10000,
+    "labelEn": "10,000 m² or more",
+    "labelAr": "10,000 م² أو أكثر"
+  }
+]

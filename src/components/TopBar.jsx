@@ -1,5 +1,4 @@
-import { OTHER_LANGUAGE, getOtherLanguageUrl } from '../i18n/language.js';
-import { TEXT } from '../i18n/text.js';
+import { OTHER_LANGUAGE, OTHER_LANGUAGE_NAME, getOtherLanguageUrl } from '../i18n/language.js';
 import './TopBar.css';
 
 /** Navy strip across the top of the page, with the link to the other language. */
@@ -15,7 +14,7 @@ export default function TopBar() {
             event.currentTarget.href = getOtherLanguageUrl();
           }}
         >
-          {TEXT.languageSwitch}
+          {OTHER_LANGUAGE_NAME}
         </a>
       </div>
     </div>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "records",
+    "sortOrder": 1,
+    "labelEn": "Records",
+    "labelAr": "السجلات",
+    "summaryEn": "The North has just over half of the 1,260 records, and Mount Lebanon another third.",
+    "summaryAr": "يضم الشمال ما يزيد قليلاً عن نصف السجلات الـ1,260، وجبل لبنان ثلثاً آخر."
+  },
+  {
+    "id": "land",
+    "sortOrder": 2,
+    "labelEn": "Land area",
+    "labelAr": "مساحة الأراضي",
+    "summaryEn": "Bekaa holds 80% of the land on only 61 records. One of its zones, Tfail, covers 41.6 km².",
+    "summaryAr": "يضم البقاع 80% من الأراضي في 61 سجلاً فقط. وتغطي إحدى مناطقه، طفيل، 41.6 كم²."
+  },
+  {
+    "id": "built",
+    "sortOrder": 3,
+    "labelEn": "Built floor area",
+    "labelAr": "المساحة المبنية",
+    "summaryEn": "Beirut has 45% of the built area and Mount Lebanon 42%. Nabatieh has none.",
+    "summaryAr": "لبيروت 45% من المساحة المبنية ولجبل لبنان 42%. أما النبطية فلا مساحة مبنية فيها."
+  }
+]

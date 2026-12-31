@@ -1,17 +1,18 @@
 import { useMemo } from 'react';
 import { clamp } from '../../utils/clamp.js';
-import { TEXT } from '../../i18n/text.js';
+import { getSetting } from '../../content/database.js';
+import { t } from '../../i18n/text.js';
 import RecordFilters from './RecordFilters.jsx';
 import RecordsTable from './RecordsTable.jsx';
 import { filterRecords, sortRecords } from './filterRecords.js';
 
-const RECORDS_PER_PAGE = 20;
+const RECORDS_PER_PAGE = getSetting('records.perPage');
 
 export default function RecordsSection({ portfolio, recordFilters, onOpenDeed }) {
   return (
     <section id="records">
-      <h2>{TEXT.records.title}</h2>
-      <p>{TEXT.records.intro}</p>
+      <h2>{t('records.title')}</h2>
+      <p>{t('records.intro')}</p>
       {portfolio && (
         <RecordsBrowser
           portfolio={portfolio}
@@ -56,21 +57,21 @@ function RecordsBrowser({ portfolio, recordFilters, onOpenDeed }) {
       />
 
       <div className="bottom-bar">
-        <span>{TEXT.records.page(pageIndex + 1, pageCount)}</span>
+        <span>{t('records.page', { page: pageIndex + 1, pageCount })}</span>
         <div className="button-row">
           <button
             className="button button--quiet"
             disabled={pageIndex === 0}
             onClick={() => setPageIndex(pageIndex - 1)}
           >
-            {TEXT.records.previous}
+            {t('records.previous')}
           </button>
           <button
             className="button button--quiet"
             disabled={pageIndex === pageCount - 1}
             onClick={() => setPageIndex(pageIndex + 1)}
           >
-            {TEXT.records.next}
+            {t('records.next')}
           </button>
         </div>
       </div>

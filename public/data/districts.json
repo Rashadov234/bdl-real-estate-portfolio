@@ -1,0 +1,22 @@
+[
+  {"id": "akkar", "nameEn": "Akkar", "nameAr": "عكار", "governorateId": "north"},
+  {"id": "zgharta", "nameEn": "Zgharta", "nameAr": "زغرتا", "governorateId": "north"},
+  {"id": "batroun", "nameEn": "Batroun", "nameAr": "البترون", "governorateId": "north"},
+  {"id": "chouf", "nameEn": "Chouf", "nameAr": "الشوف", "governorateId": "mount-lebanon"},
+  {"id": "beirut", "nameEn": "Beirut", "nameAr": "بيروت", "governorateId": "beirut"},
+  {"id": "keserwan", "nameEn": "Keserwan", "nameAr": "كسروان", "governorateId": "mount-lebanon"},
+  {"id": "aley", "nameEn": "Aley", "nameAr": "عاليه", "governorateId": "mount-lebanon"},
+  {"id": "baabda", "nameEn": "Baabda", "nameAr": "بعبدا", "governorateId": "mount-lebanon"},
+  {"id": "metn", "nameEn": "Metn", "nameAr": "المتن", "governorateId": "mount-lebanon"},
+  {"id": "jbeil", "nameEn": "Jbeil", "nameAr": "جبيل", "governorateId": "mount-lebanon"},
+  {"id": "zahle", "nameEn": "Zahle", "nameAr": "زحلة", "governorateId": "bekaa"},
+  {"id": "baalbek", "nameEn": "Baalbek", "nameAr": "بعلبك", "governorateId": "bekaa"},
+  {"id": "tyre", "nameEn": "Tyre", "nameAr": "صور", "governorateId": "south"},
+  {"id": "nabatieh", "nameEn": "Nabatieh", "nameAr": "النبطيه", "governorateId": "nabatieh"},
+  {"id": "bsharri", "nameEn": "Bsharri", "nameAr": "بشري", "governorateId": "north"},
+  {"id": "sidon", "nameEn": "Sidon", "nameAr": "صيدا", "governorateId": "south"},
+  {"id": "bint-jbeil", "nameEn": "Bint Jbeil", "nameAr": "بنت جبيل", "governorateId": "nabatieh"},
+  {"id": "jezzine", "nameEn": "Jezzine", "nameAr": "جزين", "governorateId": "nabatieh"},
+  {"id": "west-bekaa", "nameEn": "West Bekaa", "nameAr": "البقاع الغربي", "governorateId": "bekaa"},
+  {"id": "koura", "nameEn": "Koura", "nameAr": "الكورة", "governorateId": "north"}
+]

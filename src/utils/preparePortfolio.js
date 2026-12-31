@@ -5,12 +5,12 @@ function indexById(items) {
 }
 
 /**
- * Turns the raw JSON files into the object the components use.
+ * Turns the tables from public/data into the object the components use.
  *
- * Records in the JSON point to their governorate, district, zone and type by id.
- * Here each record gets the full objects, so components can write `record.zone.name`.
+ * Records point to their governorate, district, zone and type by id.
+ * Here each record gets the full rows, so components can write `record.zone.nameEn`.
  */
-export function preparePortfolio(data, districtShapes) {
+export function preparePortfolio(data) {
   const governorates = indexById(data.governorates);
   const districts = indexById(data.districts);
   const zones = indexById(data.zones);
@@ -46,11 +46,11 @@ export function preparePortfolio(data, districtShapes) {
       sharesParcel: recordsPerParcel.get(parcelKey) > 1,
       searchableText: normalizeText(
         [
-          zone.name,
+          zone.nameEn,
           zone.nameAr,
-          district.name,
+          district.nameEn,
           district.nameAr,
-          type.name,
+          type.nameEn,
           type.nameAr,
           record.parcel,
           record.description,
@@ -67,8 +67,14 @@ export function preparePortfolio(data, districtShapes) {
     records,
     // Outlines for the map. Six districts have an outline but no records; their
     // districtId is null.
-    districtShapes: districtShapes.map((shape) => ({
+    districtShapes: data.districtShapes.map((shape) => ({
       ...shape,
+      bounds: {
+        x: shape.boundsX,
+        y: shape.boundsY,
+        width: shape.boundsWidth,
+        height: shape.boundsHeight,
+      },
       canvasPath: new Path2D(shape.path),
       records: records.filter((record) => record.districtId === shape.districtId),
     })),

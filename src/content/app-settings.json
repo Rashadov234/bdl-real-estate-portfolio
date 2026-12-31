@@ -1,0 +1,47 @@
+[
+  {
+    "key": "property.fullOwnershipShares",
+    "value": 2400,
+    "description": "Shares that make up a whole property in Lebanon"
+  },
+  {
+    "key": "property.footballPitchArea",
+    "value": 7140,
+    "description": "Area of a football pitch in m² (105 x 68 m), used for size comparisons"
+  },
+  {
+    "key": "property.minAreaToCompareInPitches",
+    "value": 0.1,
+    "description": "Smallest area, in football pitches, that the deed compares to a pitch"
+  },
+  {
+    "key": "colors.neutralBar",
+    "value": "#0c86a5",
+    "description": "Bars that do not stand for a governorate"
+  },
+  {
+    "key": "map.maxDistrictLabels",
+    "value": 7,
+    "description": "Most district labels drawn on the map at once"
+  },
+  {
+    "key": "portfolio.biggestZonesCount",
+    "value": 8,
+    "description": "Zones in the \"biggest zones\" bar card"
+  },
+  {
+    "key": "records.perPage",
+    "value": 20,
+    "description": "Rows per page in the All Records table"
+  },
+  {
+    "key": "records.defaultSortColumn",
+    "value": "lotArea",
+    "description": "Column the All Records table is sorted by at first"
+  },
+  {
+    "key": "records.defaultSortDescending",
+    "value": true,
+    "description": "true: largest first"
+  }
+]

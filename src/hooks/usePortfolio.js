@@ -7,9 +7,19 @@ async function fetchJson(url) {
   return response.json();
 }
 
+// The tables in public/data, one JSON file each. DATA_MODEL.md describes them.
+const TABLES = [
+  'governorates',
+  'districts',
+  'zones',
+  'property-types',
+  'records',
+  'district-shapes',
+];
+
 /**
- * Loads the two data files in /public/data.
- * `portfolio` is null until they have arrived.
+ * Loads the property tables in /public/data.
+ * `portfolio` is null until they have all arrived.
  */
 export function usePortfolio() {
   const [portfolio, setPortfolio] = useState(null);
@@ -18,9 +28,12 @@ export function usePortfolio() {
   useEffect(() => {
     let isCancelled = false;
 
-    Promise.all([fetchJson('/data/portfolio.json'), fetchJson('/data/district-shapes.json')])
-      .then(([data, districtShapes]) => {
-        if (!isCancelled) setPortfolio(preparePortfolio(data, districtShapes));
+    Promise.all(TABLES.map((table) => fetchJson(`/data/${table}.json`)))
+      .then(([governorates, districts, zones, types, records, districtShapes]) => {
+        if (isCancelled) return;
+        setPortfolio(
+          preparePortfolio({ governorates, districts, zones, types, records, districtShapes }),
+        );
       })
       .catch((error) => {
         console.error(error);

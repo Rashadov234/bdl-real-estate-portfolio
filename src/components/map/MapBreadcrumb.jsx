@@ -1,19 +1,19 @@
 import { placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
+import { t } from '../../i18n/text.js';
 import './MapBreadcrumb.css';
 
 /** "Lebanon › Bekaa › Baalbek". The last step is where the user is; the others go back. */
 export default function MapBreadcrumb({ governorate, district, onSelectionChange }) {
-  const separator = <span>{TEXT.map.breadcrumbSeparator}</span>;
+  const separator = <span>{t('map.breadcrumbSeparator')}</span>;
 
   return (
     <div className="map-breadcrumb">
       {governorate ? (
         <button onClick={() => onSelectionChange({ governorateId: null, districtId: null })}>
-          {TEXT.map.lebanon}
+          {t('map.lebanon')}
         </button>
       ) : (
-        <b>{TEXT.map.lebanon}</b>
+        <b>{t('map.lebanon')}</b>
       )}
 
       {governorate && separator}

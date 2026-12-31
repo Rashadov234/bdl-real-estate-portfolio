@@ -1,0 +1,68 @@
+[
+  {
+    "id": "records",
+    "sortOrder": 1,
+    "colorId": "teal",
+    "figureEn": "1,260",
+    "figureAr": "1,260",
+    "labelEn": "Records",
+    "labelAr": "سجلاً",
+    "noteEn": "Every property the bank disclosed",
+    "noteAr": "كل عقار كشف عنه المصرف"
+  },
+  {
+    "id": "land",
+    "sortOrder": 2,
+    "colorId": "amber",
+    "figureEn": "53.9 km²",
+    "figureAr": "53.9 كم²",
+    "labelEn": "Land",
+    "labelAr": "من الأراضي",
+    "noteEn": "Four fifths of it is in Bekaa",
+    "noteAr": "أربعة أخماسها في البقاع"
+  },
+  {
+    "id": "built-floors",
+    "sortOrder": 3,
+    "colorId": "navy",
+    "figureEn": "82,153 m²",
+    "figureAr": "82,153 م²",
+    "labelEn": "Built floors",
+    "labelAr": "من الطوابق المبنية",
+    "noteEn": "45% of it is in Beirut",
+    "noteAr": "45% منها في بيروت"
+  },
+  {
+    "id": "governorates",
+    "sortOrder": 4,
+    "colorId": "green",
+    "figureEn": "6",
+    "figureAr": "6",
+    "labelEn": "Governorates",
+    "labelAr": "محافظات",
+    "noteEn": "The North has the most records",
+    "noteAr": "للشمال العدد الأكبر من السجلات"
+  },
+  {
+    "id": "districts",
+    "sortOrder": 5,
+    "colorId": "red",
+    "figureEn": "20",
+    "figureAr": "20",
+    "labelEn": "Districts",
+    "labelAr": "قضاءً",
+    "noteEn": "Six others have no records",
+    "noteAr": "ستة أقضية أخرى بلا سجلات"
+  },
+  {
+    "id": "cadastral-zones",
+    "sortOrder": 6,
+    "colorId": "purple",
+    "figureEn": "142",
+    "figureAr": "142",
+    "labelEn": "Cadastral zones",
+    "labelAr": "منطقة عقارية",
+    "noteEn": "Tfail alone has 77% of the land",
+    "noteAr": "طفيل وحدها تضم 77% من الأراضي"
+  }
+]

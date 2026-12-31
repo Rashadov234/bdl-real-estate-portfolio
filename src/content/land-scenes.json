@@ -1,0 +1,56 @@
+[
+  {
+    "keyword": "حبوب",
+    "meaningEn": "grain",
+    "sceneId": "grainField",
+    "priority": 1
+  },
+  {
+    "keyword": "سنديان",
+    "meaningEn": "oak",
+    "sceneId": "woodland",
+    "priority": 2
+  },
+  {
+    "keyword": "مشجر",
+    "meaningEn": "wooded",
+    "sceneId": "woodland",
+    "priority": 2
+  },
+  {
+    "keyword": "حرج",
+    "meaningEn": "forest",
+    "sceneId": "woodland",
+    "priority": 2
+  },
+  {
+    "keyword": "زيتون",
+    "meaningEn": "olive",
+    "sceneId": "woodland",
+    "priority": 2
+  },
+  {
+    "keyword": "صخر",
+    "meaningEn": "rock",
+    "sceneId": "rockyLand",
+    "priority": 3
+  },
+  {
+    "keyword": "بئر",
+    "meaningEn": "well",
+    "sceneId": "waterWell",
+    "priority": 4
+  },
+  {
+    "keyword": "فيها بناء",
+    "meaningEn": "has a building on it",
+    "sceneId": "landWithHouse",
+    "priority": 5
+  },
+  {
+    "keyword": "ضمنها بناء",
+    "meaningEn": "has a building on it",
+    "sceneId": "landWithHouse",
+    "priority": 5
+  }
+]

@@ -1,5 +1,6 @@
 import { placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
+import { LAND_SCENES } from '../../content/database.js';
+import { t } from '../../i18n/text.js';
 import './PropertyIllustration.css';
 
 const OUTLINE = { stroke: '#1e3a5f', strokeWidth: 3 };
@@ -148,18 +149,20 @@ function EmptyPlot() {
   );
 }
 
-// The first scene with a word that appears in the Arabic description is used.
-const LAND_SCENES = [
-  { words: ['حبوب'], Scene: GrainField }, // grain
-  { words: ['سنديان', 'مشجر', 'حرج', 'زيتون'], Scene: Woodland }, // oak, wooded, forest, olive
-  { words: ['صخر'], Scene: RockyLand }, // rock
-  { words: ['بئر'], Scene: WaterWell }, // well
-  { words: ['فيها بناء', 'ضمنها بناء'], Scene: LandWithHouse }, // has a building on it
-];
+// The sceneId values used in src/content/land-scenes.json.
+const SCENES_BY_NAME = {
+  grainField: GrainField,
+  woodland: Woodland,
+  rockyLand: RockyLand,
+  waterWell: WaterWell,
+  landWithHouse: LandWithHouse,
+};
 
+// The keyword with the lowest priority number that appears in the Arabic description
+// chooses the scene.
 function Land({ description }) {
-  const match = LAND_SCENES.find(({ words }) => words.some((word) => description.includes(word)));
-  const Scene = match?.Scene ?? EmptyPlot;
+  const match = LAND_SCENES.find(({ keyword }) => description.includes(keyword));
+  const Scene = SCENES_BY_NAME[match?.sceneId] ?? EmptyPlot;
   return <Scene />;
 }
 
@@ -261,7 +264,7 @@ export default function PropertyIllustration({ record }) {
       className="property-illustration"
       viewBox="0 0 640 200"
       role="img"
-      aria-label={TEXT.deed.illustration(placeName(type))}
+      aria-label={t('deed.illustration', { type: placeName(type).toLowerCase() })}
     >
       <Sky />
       {type.id === 'land-parcel' ? (

@@ -1,29 +1,26 @@
 import { useEffect, useRef } from 'react';
-import { FOOTBALL_PITCH_AREA, FULL_OWNERSHIP_SHARES } from '../../constants/property.js';
+import { FULL_OWNERSHIP_SHARES, MIN_AREA_TO_COMPARE } from '../../constants/property.js';
 import { IS_ARABIC, OTHER_LANGUAGE, otherPlaceName, placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
+import { t } from '../../i18n/text.js';
 import { formatFootballPitches, formatNumber } from '../../utils/format.js';
 import PropertyIllustration from './PropertyIllustration.jsx';
 import './DeedDialog.css';
 
-// Below a tenth of a pitch the comparison says little, so it is left out.
-const MIN_AREA_TO_COMPARE = FOOTBALL_PITCH_AREA / 10;
-
 function formatOwnership(shares) {
-  if (shares === FULL_OWNERSHIP_SHARES) return TEXT.deed.wholeProperty;
+  if (shares === FULL_OWNERSHIP_SHARES) return t('deed.wholeProperty');
   const percent = (shares / FULL_OWNERSHIP_SHARES) * 100;
   return `${Number(percent.toFixed(1))}%`;
 }
 
 function formatListedArea(area) {
-  return area ? `${formatNumber(area)} ${TEXT.units.m2}` : TEXT.deed.notListed;
+  return area ? `${formatNumber(area)} ${t('units.m2')}` : t('deed.notListed');
 }
 
 function getSizeNote(record) {
   const area = record.lotArea || record.builtArea;
   const notes = [];
-  if (area >= MIN_AREA_TO_COMPARE) notes.push(TEXT.deed.about(formatFootballPitches(area)));
-  if (record.sharesParcel) notes.push(TEXT.deed.sharedParcel);
+  if (area >= MIN_AREA_TO_COMPARE) notes.push(t('deed.about', { size: formatFootballPitches(area) }));
+  if (record.sharesParcel) notes.push(t('deed.sharedParcel'));
   return notes.join(' ');
 }
 
@@ -88,27 +85,30 @@ export default function DeedDialog({ deed, onStepTo, onClose }) {
 
           <div className="deed__body">
             <h3 id="deed-title">
-              {TEXT.deed.title(placeName(record.type), placeName(record.zone))}
+              {t('deed.title', {
+                type: placeName(record.type),
+                zone: placeName(record.zone),
+              })}
             </h3>
             <p>
-              {`${placeName(record.district)}${TEXT.units.listSeparator}${placeName(record.governorate)} · `}
+              {`${placeName(record.district)}${t('units.listSeparator')}${placeName(record.governorate)} · `}
               <span lang={OTHER_LANGUAGE}>{otherPlaceName(record.zone)}</span>
               <br />
-              {TEXT.deed.parcel(record.parcel, record.section)}
+              {t(record.section ? 'deed.parcelWithSection' : 'deed.parcel', record)}
             </p>
 
             <div className="deed__figures">
               <div>
                 <b className="tabular-numbers">{formatListedArea(record.lotArea)}</b>
-                {TEXT.deed.parcelArea}
+                {t('deed.parcelArea')}
               </div>
               <div>
                 <b className="tabular-numbers">{formatListedArea(record.builtArea)}</b>
-                {TEXT.deed.builtArea}
+                {t('deed.builtArea')}
               </div>
               <div>
                 <b className="tabular-numbers">{`${formatNumber(record.shares)} / 2,400`}</b>
-                {TEXT.deed.shares(formatOwnership(record.shares))}
+                {t('deed.shares', { ownership: formatOwnership(record.shares) })}
               </div>
             </div>
 
@@ -119,7 +119,10 @@ export default function DeedDialog({ deed, onStepTo, onClose }) {
 
             <div className="bottom-bar">
               <span>
-                {TEXT.deed.position(formatNumber(deed.index + 1), formatNumber(deed.records.length))}
+                {t('deed.position', {
+                  number: formatNumber(deed.index + 1),
+                  total: formatNumber(deed.records.length),
+                })}
               </span>
               <div className="button-row">
                 <button
@@ -128,7 +131,7 @@ export default function DeedDialog({ deed, onStepTo, onClose }) {
                   disabled={isFirst}
                   onClick={() => stepTo(deed.index - 1)}
                 >
-                  {TEXT.deed.previous}
+                  {t('deed.previous')}
                 </button>
                 <button
                   ref={nextButtonRef}
@@ -136,14 +139,14 @@ export default function DeedDialog({ deed, onStepTo, onClose }) {
                   disabled={isLast}
                   onClick={() => stepTo(deed.index + 1)}
                 >
-                  {TEXT.deed.next}
+                  {t('deed.next')}
                 </button>
               </div>
             </div>
           </div>
         </div>
       )}
-      <button className="deed__close" aria-label={TEXT.deed.close} onClick={() => dialogRef.current.close()}>
+      <button className="deed__close" aria-label={t('deed.close')} onClick={() => dialogRef.current.close()}>
         ×
       </button>
     </dialog>

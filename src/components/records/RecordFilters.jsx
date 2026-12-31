@@ -1,5 +1,5 @@
 import { compareNames, placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
+import { t } from '../../i18n/text.js';
 import './RecordFilters.css';
 
 function SelectFilter({ label, value, options, onChange }) {
@@ -7,7 +7,7 @@ function SelectFilter({ label, value, options, onChange }) {
     <label>
       {label}
       <select value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="">{TEXT.records.all}</option>
+        <option value="">{t('records.all')}</option>
         {options.map((option) => (
           <option key={option.id} value={option.id}>
             {placeName(option)}
@@ -33,31 +33,31 @@ export default function RecordFilters({ portfolio, filters, onChange, onReset })
   return (
     <div className="record-filters">
       <SelectFilter
-        label={TEXT.records.governorate}
+        label={t('records.governorate')}
         value={filters.governorateId}
         options={portfolio.governorates}
         onChange={changeGovernorate}
       />
       <SelectFilter
-        label={TEXT.records.district}
+        label={t('records.district')}
         value={filters.districtId}
         options={districtOptions}
         onChange={(districtId) => onChange({ districtId })}
       />
       <SelectFilter
-        label={TEXT.records.type}
+        label={t('records.type')}
         value={filters.typeId}
         options={portfolio.types}
         onChange={(typeId) => onChange({ typeId })}
       />
       <button className="button button--quiet" onClick={onReset}>
-        {TEXT.records.reset}
+        {t('records.reset')}
       </button>
       <label className="record-filters__search">
-        {TEXT.records.search}
+        {t('records.search')}
         <input
           type="search"
-          placeholder={TEXT.records.searchPlaceholder}
+          placeholder={t('records.searchPlaceholder')}
           autoComplete="off"
           value={filters.searchText}
           onChange={(event) => onChange({ searchText: event.target.value, zoneId: '' })}

@@ -1,7 +1,8 @@
 # BDL real estate portfolio
 
 Interactive page about the 1,260 properties disclosed by Banque du Liban. Built with React and
-Vite, with plain CSS. There is no backend: the data is two JSON files in `public/data`.
+Vite, with plain CSS. There is no backend: all data is in JSON tables, described in
+[DATA_MODEL.md](DATA_MODEL.md). The page is in English at `/en/` and in Arabic at `/ar/`.
 
 ## Run it on your computer
 
@@ -34,26 +35,28 @@ import it. Vercel detects Vite by itself, so keep the default settings and click
 ## Where things are
 
 ```
-public/data/
-  portfolio.json          Governorates, districts, zones, property types and all records
-  district-shapes.json    District outlines for the map
+public/data/              Property tables, loaded when the page opens
+  governorates, districts, zones, property-types, records, district-shapes
 src/
+  content/                Page content tables: texts, colours, settings (see DATA_MODEL.md)
+    database.js           Reads the content tables
+  i18n/                   Language from the address, t() for texts, localized() for rows
   App.jsx                 The page: puts the sections in order and connects them
   components/
-    TopBar, Hero, SectionNav, KeyFiguresSection, Footer
+    TopBar, Hero, SectionNav, KeyFiguresSection
     FactCard              Card with a coloured line, used in Hero and KeyFiguresSection
     map/                  "Count the records, then weigh the land"
       MapSection          Buttons, map and list together
       LebanonMap          The map: mouse, clicks and zoom
       drawMap             Draws districts and labels on the canvas
       mapCamera           Zoom and position calculations
-      measures            Records / Land area / Built floor area: texts and colour steps
+      measures            How Records / Land area / Built floor area are calculated
     portfolio/            "How the portfolio splits"
     records/              "All Records": filters, table, sorting and pages
     deed/                 Pop-up with one property and its illustration
   hooks/                  Loading the data, table filters, element width, dark theme
   utils/                  Number formats, totals, search text, linking the data together
-  constants/              Colours and fixed numbers
+  constants/              Colours and fixed numbers, read from src/content
   styles/global.css       Colour variables, base styles and shared classes
 ```
 
@@ -61,21 +64,24 @@ Each component has its own `.css` file next to it, with the same name.
 
 ## Common changes
 
-| To change                          | Edit                                                    |
-| ---------------------------------- | ------------------------------------------------------- |
-| Cards at the top                   | `HERO_FACTS` in `src/components/Hero.jsx`               |
-| Key figures cards                  | `KEY_FIGURES` in `src/components/KeyFiguresSection.jsx` |
-| Page colours                       | Variables at the top of `src/styles/global.css`         |
-| Governorate colours                | `src/constants/colors.js`                               |
-| Texts and colour steps for the map | `src/components/map/measures.js`                        |
-| Records or place names             | `public/data/portfolio.json`                            |
+| To change                        | Edit                                                        |
+| -------------------------------- | ----------------------------------------------------------- |
+| Any text, in either language     | `src/content/translations.json`                             |
+| Cards at the top                 | `src/content/hero-facts.json`                               |
+| Key figures cards                | `src/content/key-figures.json`                              |
+| Map buttons and colour steps     | `src/content/map-measures.json`, `measure-color-steps.json` |
+| Governorate colours              | `src/content/governorate-colors.json`                       |
+| Page size, sorting, other values | `src/content/app-settings.json`                             |
+| Page colours                     | Variables at the top of `src/styles/global.css`             |
+| Records or place names           | `public/data/records.json`, `zones.json`, …                 |
 
 The figures in the hero, the key figures and the map sentences are written by hand. If the data
 changes, update them too. Everything else is calculated from the data.
 
 ## About the data
 
-Each record in `portfolio.json` looks like this:
+Every table, field and link between tables is described in [DATA_MODEL.md](DATA_MODEL.md).
+Each row of `records.json` looks like this:
 
 ```json
 {

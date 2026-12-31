@@ -1,0 +1,44 @@
+[
+  {
+    "governorateId": "north",
+    "side": null,
+    "gap": 0,
+    "shiftX": 0,
+    "shiftY": 0
+  },
+  {
+    "governorateId": "mount-lebanon",
+    "side": null,
+    "gap": 0,
+    "shiftX": 8,
+    "shiftY": 0
+  },
+  {
+    "governorateId": "beirut",
+    "side": "left",
+    "gap": 16,
+    "shiftX": 0,
+    "shiftY": 0
+  },
+  {
+    "governorateId": "bekaa",
+    "side": null,
+    "gap": 0,
+    "shiftX": 24,
+    "shiftY": -34
+  },
+  {
+    "governorateId": "south",
+    "side": "left",
+    "gap": 10,
+    "shiftX": 0,
+    "shiftY": 0
+  },
+  {
+    "governorateId": "nabatieh",
+    "side": "right",
+    "gap": 4,
+    "shiftX": 0,
+    "shiftY": 0
+  }
+]

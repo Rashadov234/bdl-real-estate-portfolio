@@ -1,0 +1,38 @@
+[
+  {
+    "step": 0,
+    "light": "#edf1f4",
+    "dark": "#2a3b50",
+    "description": "No records, or a value of 0"
+  },
+  {
+    "step": 1,
+    "light": "#cdeaf1",
+    "dark": "#1f4c60",
+    "description": "Least"
+  },
+  {
+    "step": 2,
+    "light": "#8fd0df",
+    "dark": "#2b708a",
+    "description": "Less"
+  },
+  {
+    "step": 3,
+    "light": "#4fb3ca",
+    "dark": "#3f9ab5",
+    "description": "Middle"
+  },
+  {
+    "step": 4,
+    "light": "#0c86a5",
+    "dark": "#7cc7da",
+    "description": "More"
+  },
+  {
+    "step": 5,
+    "light": "#0b4d6b",
+    "dark": "#c9f0f8",
+    "description": "Most"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "largest-field",
+    "sortOrder": 1,
+    "colorId": "teal",
+    "titleEn": "13.2 km²",
+    "titleAr": "13.2 كم²",
+    "textEn": "One rain-fed grain field in Tfail, Baalbek: 13,201,138 m².",
+    "textAr": "حقل حبوب بعلي واحد في طفيل، بعلبك: 13,201,138 م²."
+  },
+  {
+    "id": "bekaa-land",
+    "sortOrder": 2,
+    "colorId": "amber",
+    "titleEn": "Bekaa",
+    "titleAr": "البقاع",
+    "textEn": "43.3 million m², or 80.3% of all land, in only 61 of the 1,260 records.",
+    "textAr": "43.3 مليون م²، أي 80.3% من مجمل الأراضي، في 61 سجلاً فقط من أصل 1,260."
+  },
+  {
+    "id": "north-records",
+    "sortOrder": 3,
+    "colorId": "navy",
+    "titleEn": "The North",
+    "titleAr": "الشمال",
+    "textEn": "646 records, 51% of the portfolio, but 6.8% of the land.",
+    "textAr": "646 سجلاً، أي 51% من المحفظة، لكن 6.8% فقط من الأراضي."
+  },
+  {
+    "id": "saydnaya-parcels",
+    "sortOrder": 4,
+    "colorId": "green",
+    "titleEn": "Saydnaya, Akkar",
+    "titleAr": "سيدنايا، عكار",
+    "textEn": "251 parcels that add up to just 469,473 m².",
+    "textAr": "251 قطعة لا يتجاوز مجموع مساحتها 469,473 م²."
+  },
+  {
+    "id": "beirut-land",
+    "sortOrder": 5,
+    "colorId": "red",
+    "titleEn": "8,852 m²",
+    "titleAr": "8,852 م²",
+    "textEn": "All the land in Beirut: 84 records on little more than one football pitch of land. The holdings there are floors, not ground.",
+    "textAr": "كل الأراضي في بيروت: 84 سجلاً على مساحة تزيد قليلاً عن ملعب كرة قدم واحد. ما يملكه المصرف هناك طوابق لا أراضٍ."
+  },
+  {
+    "id": "moussaitbeh-floors",
+    "sortOrder": 6,
+    "colorId": "purple",
+    "titleEn": "Moussaitbeh",
+    "titleAr": "المصيطبة",
+    "textEn": "10,181 m² of floors in one Beirut zone, the most of any zone.",
+    "textAr": "10,181 م² من الطوابق في منطقة واحدة في بيروت، وهي الأكبر بين كل المناطق."
+  }
+]

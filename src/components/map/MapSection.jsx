@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useIsDarkTheme } from '../../hooks/useIsDarkTheme.js';
 import { placeName } from '../../i18n/language.js';
-import { TEXT } from '../../i18n/text.js';
+import { t } from '../../i18n/text.js';
 import { formatRecordCount } from '../../utils/format.js';
 import LebanonMap from './LebanonMap.jsx';
 import MapBreadcrumb from './MapBreadcrumb.jsx';
@@ -15,12 +15,12 @@ const ALL_OF_LEBANON = { governorateId: null, districtId: null };
 export default function MapSection({ portfolio, hasError, onOpenDeed }) {
   return (
     <section id="map">
-      <h2>{TEXT.map.title}</h2>
-      <p>{TEXT.map.intro}</p>
+      <h2>{t('map.title')}</h2>
+      <p>{t('map.intro')}</p>
       {portfolio && <MapExplorer portfolio={portfolio} onOpenDeed={onOpenDeed} />}
       {hasError && (
         <div className="card">
-          <p>{TEXT.map.loadError}</p>
+          <p>{t('map.loadError')}</p>
         </div>
       )}
     </section>
@@ -102,10 +102,13 @@ function MapExplorer({ portfolio, onOpenDeed }) {
 }
 
 function getSummary({ portfolio, measure, governorate, district }) {
-  if (district) return TEXT.map.districtSummary(placeName(district));
+  if (district) return t('map.districtSummary', { district: placeName(district) });
   if (governorate) {
     const count = portfolio.records.filter((r) => r.governorateId === governorate.id).length;
-    return TEXT.map.governorateSummary(placeName(governorate), formatRecordCount(count));
+    return t('map.governorateSummary', {
+      governorate: placeName(governorate),
+      records: formatRecordCount(count),
+    });
   }
   return measure.summary;
 }

@@ -1,0 +1,13 @@
+[
+  {"id": "land-parcel", "nameEn": "Land parcel", "nameAr": "قطعة أرض"},
+  {"id": "apartment", "nameEn": "Apartment", "nameAr": "شقة"},
+  {"id": "store", "nameEn": "Store", "nameAr": "مخزن"},
+  {"id": "warehouse", "nameEn": "Warehouse", "nameAr": "مستودع"},
+  {"id": "bank-branch", "nameEn": "Bank branch", "nameAr": "فرع مصرف"},
+  {"id": "office", "nameEn": "Office", "nameAr": "مكتب"},
+  {"id": "built-property", "nameEn": "Built property", "nameAr": "عقار مبني"},
+  {"id": "hall", "nameEn": "Hall", "nameAr": "صالة"},
+  {"id": "fuel-station", "nameEn": "Fuel station", "nameAr": "محطة محروقات"},
+  {"id": "villa", "nameEn": "Villa", "nameAr": "فيلا"},
+  {"id": "hotel", "nameEn": "Hotel", "nameAr": "فندق"}
+]

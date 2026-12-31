@@ -1,17 +1,15 @@
-// Five steps from least to most, used once a governorate is open.
-const SHADES = {
-  light: ['#cdeaf1', '#8fd0df', '#4fb3ca', '#0c86a5', '#0b4d6b'],
-  dark: ['#1f4c60', '#2b708a', '#3f9ab5', '#7cc7da', '#c9f0f8'],
-};
+import { COLOR_SHADES } from '../../content/database.js';
 
-const NO_DATA_COLOR = { light: '#edf1f4', dark: '#2a3b50' };
+// src/content/color-shades.json: step 0 is "no data", steps 1 to 5 go from least to most.
+const NO_DATA = COLOR_SHADES.find((shade) => shade.step === 0);
+const STEPS = COLOR_SHADES.filter((shade) => shade.step > 0);
 
 export function getShades(isDark) {
-  return isDark ? SHADES.dark : SHADES.light;
+  return STEPS.map((shade) => (isDark ? shade.dark : shade.light));
 }
 
 export function getNoDataColor(isDark) {
-  return isDark ? NO_DATA_COLOR.dark : NO_DATA_COLOR.light;
+  return isDark ? NO_DATA.dark : NO_DATA.light;
 }
 
 export function getDistrictColor(value, measure, isDark) {

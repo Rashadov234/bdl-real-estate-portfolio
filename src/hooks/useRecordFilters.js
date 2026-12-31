@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getSetting } from '../content/database.js';
 
 const NO_FILTERS = {
   searchText: '',
@@ -10,7 +11,10 @@ const NO_FILTERS = {
   zoneId: '',
 };
 
-const DEFAULT_SORT = { columnKey: 'lotArea', isDescending: true };
+const DEFAULT_SORT = {
+  columnKey: getSetting('records.defaultSortColumn'),
+  isDescending: getSetting('records.defaultSortDescending'),
+};
 
 /** Filters, sorting and page number of the "All Records" table. */
 export function useRecordFilters() {

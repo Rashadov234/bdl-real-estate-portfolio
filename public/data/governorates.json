@@ -1,0 +1,8 @@
+[
+  {"id": "north", "nameEn": "North", "nameAr": "الشمال"},
+  {"id": "mount-lebanon", "nameEn": "Mount Lebanon", "nameAr": "جبل لبنان"},
+  {"id": "beirut", "nameEn": "Beirut", "nameAr": "بيروت"},
+  {"id": "bekaa", "nameEn": "Bekaa", "nameAr": "البقاع"},
+  {"id": "south", "nameEn": "South", "nameAr": "الجنوب"},
+  {"id": "nabatieh", "nameEn": "Nabatieh", "nameAr": "النبطيه"}
+]
