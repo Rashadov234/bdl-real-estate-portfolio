@@ -1,0 +1,17 @@
+.map-tooltip {
+  position: fixed;
+  z-index: 8;
+  max-width: 250px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.45;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+.map-tooltip b {
+  color: #fff;
+}

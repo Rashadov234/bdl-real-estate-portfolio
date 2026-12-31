@@ -1,0 +1,19 @@
+.map-section__measures {
+  margin-bottom: 14px;
+}
+
+.map-section__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.map-section__summary {
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .map-section__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,37 @@
+.record-filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.record-filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.record-filters input,
+.record-filters select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+  font-size: 16px;
+}
+
+@media (max-width: 860px) {
+  .record-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* The search box takes the whole first row */
+  .record-filters label:first-child {
+    grid-column: 1 / -1;
+  }
+}

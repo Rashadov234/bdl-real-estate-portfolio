@@ -1,0 +1,120 @@
+.records-table__scroll {
+  overflow-x: auto;
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.records-table th,
+.records-table td {
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.records-table th {
+  padding: 0 4px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.records-table th button {
+  padding: 10px 6px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: start;
+}
+
+.records-table td {
+  padding: 9px 10px;
+}
+
+.records-table td small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.records-table td.records-table__number {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* The Arabic description */
+.records-table td[dir='rtl'] {
+  min-width: 250px;
+  text-align: right;
+}
+
+.records-table tbody tr {
+  cursor: pointer;
+}
+
+.records-table tbody tr:hover {
+  background: var(--soft);
+}
+
+.records-table__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Phones: each record becomes a block with one line per column */
+@media (max-width: 600px) {
+  .records-table thead {
+    display: none;
+  }
+
+  .records-table tr {
+    display: grid;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .records-table td,
+  .records-table td.records-table__number {
+    display: flow-root;
+    padding: 3px 0 3px 8.2em;
+    border: 0;
+    text-align: start;
+    white-space: normal;
+  }
+
+  .records-table td::before {
+    content: attr(data-label);
+    float: left;
+    width: 8em;
+    margin-left: -8.2em;
+    color: var(--muted);
+  }
+
+  .records-table td small {
+    display: inline;
+    margin-inline-start: 6px;
+  }
+
+  .records-table td:empty {
+    display: none;
+  }
+
+  .records-table td[dir='rtl'] {
+    min-width: 0;
+    padding: 3px 0;
+    text-align: right;
+  }
+
+  .records-table td[dir='rtl']::before {
+    display: none;
+  }
+}

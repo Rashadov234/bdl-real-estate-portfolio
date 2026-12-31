@@ -1,0 +1,224 @@
+/* Colours and shared elements. Styles of one component sit next to that component. */
+
+/* ---------- Colours ---------- */
+
+:root {
+  color-scheme: light;
+  --navy: #1e3a5f;
+  --button-gradient: linear-gradient(135deg, #0a86a5, #3a9bb3);
+
+  --page: #fff;
+  --surface: #fff; /* cards */
+  --tint: #f8fbfc; /* bar tracks, footer */
+  --soft: #e8f4f8; /* hover, icon circles */
+  --line: #e3ebf1;
+
+  --ink: #1e3a5f; /* headings and bold text */
+  --body: #475569;
+  --muted: #5b6b80;
+  --link: #0a7f9c;
+}
+
+/* Optional dark theme: add data-theme="dark" to the <html> tag. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page: #0c1828;
+  --surface: #13253d;
+  --tint: #11223a;
+  --soft: #123349;
+  --line: #2b4562;
+
+  --ink: #e6eef7;
+  --body: #b8c6d6;
+  --muted: #93a4b8;
+  --link: #5bb2c6;
+}
+
+/* ---------- Base elements ---------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--body);
+  font:
+    16px/1.65 Cairo,
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+b,
+strong {
+  color: var(--ink);
+}
+
+h2 {
+  position: relative;
+  margin: 0 0 6px;
+  padding-inline-start: 17px;
+  font-size: clamp(25px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Teal line beside section headings */
+h2::before {
+  content: '';
+  position: absolute;
+  inset: 0.14em auto 0.14em 0;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(#0c9fc1, #5bb2c6);
+}
+
+h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+p {
+  max-width: 68ch;
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+}
+
+section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 24px;
+}
+
+/* Introduction under a section heading */
+section > p {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  touch-action: manipulation;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #0c9fc1;
+  outline-offset: 2px;
+}
+
+/* ---------- Shared classes ---------- */
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+}
+
+.button {
+  min-height: 46px;
+  padding: 8px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--button-gradient);
+  box-shadow: 0 4px 12px rgb(12 159 193 / 0.18);
+  color: #fff;
+  font-weight: 700;
+}
+
+.button:hover {
+  filter: brightness(1.05);
+}
+
+.button--quiet {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.button[aria-pressed='true'] {
+  background: var(--button-gradient);
+  color: #fff;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Text on the left, buttons on the right */
+.bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+/* Digits of equal width, so that numbers line up */
+.tabular-numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Small screens and accessibility ---------- */
+
+@media (max-width: 600px) {
+  section {
+    padding: 34px 16px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

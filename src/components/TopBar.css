@@ -1,0 +1,19 @@
+.top-bar {
+  background: var(--navy);
+  color: #fff;
+}
+
+.top-bar__content {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1240px;
+  margin: auto;
+  padding: 6px 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.top-bar a {
+  color: #fff;
+}

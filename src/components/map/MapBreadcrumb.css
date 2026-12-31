@@ -1,0 +1,21 @@
+.map-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.map-breadcrumb b {
+  padding: 6px 4px;
+}
+
+.map-breadcrumb button {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,82 @@
+.deed {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgb(12 24 40 / 0.45);
+  color: var(--body);
+}
+
+.deed::backdrop {
+  background: rgb(12 24 40 / 0.6);
+}
+
+.deed__body {
+  padding: 18px 22px 22px;
+}
+
+.deed__body h3 {
+  font-size: 25px;
+}
+
+.deed__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.deed__figures > div {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.deed__figures b {
+  display: block;
+  font-size: 20px;
+}
+
+.deed__size-note {
+  margin-bottom: 12px;
+}
+
+.deed__description {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.9;
+  text-align: right;
+}
+
+.deed__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  color: #1e3a5f;
+  font-size: 22px;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .deed__figures {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .deed__figures > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
