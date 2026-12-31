@@ -9,27 +9,48 @@
 
 .section-nav a {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   align-content: start;
   justify-items: center;
+  justify-self: center;
   color: var(--ink);
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
   text-decoration: none;
+}
+
+/* Heading-style label with the teal line beside it, like the h2s */
+.section-nav__label {
+  position: relative;
+  padding-inline-start: 14px;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.section-nav__label::before {
+  content: '';
+  position: absolute;
+  inset: 0.1em auto 0.1em 0;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(#0c9fc1, #5bb2c6);
 }
 
 .section-nav__icon {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: var(--soft);
+  transition: background 0.2s;
+}
+
+.section-nav a:hover .section-nav__icon {
+  background: var(--line);
 }
 
 .section-nav svg {
-  width: 27px;
+  width: 24px;
   fill: none;
   stroke: var(--link);
   stroke-width: 2;
