@@ -1,11 +1,8 @@
 import { useMemo } from 'react';
 import { clamp } from '../../utils/clamp.js';
-import { formatArea, formatNumber } from '../../utils/format.js';
-import { sumBuiltArea, sumLandArea } from '../../utils/recordTotals.js';
 import RecordFilters from './RecordFilters.jsx';
 import RecordsTable from './RecordsTable.jsx';
 import { filterRecords, sortRecords } from './filterRecords.js';
-import './RecordsSection.css';
 
 const RECORDS_PER_PAGE = 20;
 
@@ -26,15 +23,6 @@ export default function RecordsSection({ portfolio, recordFilters, onOpenDeed })
       )}
     </section>
   );
-}
-
-/** "407 of 1,260 records, 2.1 km² of land, 34,204 m² built" */
-function getTotalsText(matchingRecords, totalCount) {
-  return [
-    `${formatNumber(matchingRecords.length)} of ${formatNumber(totalCount)} records`,
-    `${formatArea(sumLandArea(matchingRecords))} of land`,
-    `${formatNumber(sumBuiltArea(matchingRecords))} m² built`,
-  ].join(', ');
 }
 
 function RecordsBrowser({ portfolio, recordFilters, onOpenDeed }) {
@@ -61,10 +49,6 @@ function RecordsBrowser({ portfolio, recordFilters, onOpenDeed }) {
         onChange={recordFilters.updateFilters}
         onReset={recordFilters.resetFilters}
       />
-
-      <p className="records__count" aria-live="polite">
-        {getTotalsText(matchingRecords, portfolio.records.length)}
-      </p>
 
       <RecordsTable
         records={recordsOnPage}

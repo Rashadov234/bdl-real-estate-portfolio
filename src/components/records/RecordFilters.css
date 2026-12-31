@@ -1,6 +1,6 @@
 .record-filters {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr) auto;
+  grid-template-columns: repeat(3, 1fr) auto;
   gap: 12px;
   align-items: end;
   margin-bottom: 12px;
@@ -25,13 +25,13 @@
   font-size: 16px;
 }
 
+/* The search box takes the whole row below the filters */
+.record-filters__search {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 860px) {
   .record-filters {
     grid-template-columns: 1fr 1fr;
-  }
-
-  /* The search box takes the whole first row */
-  .record-filters label:first-child {
-    grid-column: 1 / -1;
   }
 }

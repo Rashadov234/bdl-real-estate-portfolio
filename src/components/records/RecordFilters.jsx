@@ -30,16 +30,6 @@ export default function RecordFilters({ portfolio, filters, onChange, onReset })
 
   return (
     <div className="record-filters">
-      <label>
-        Search
-        <input
-          type="search"
-          placeholder="Zone, parcel, description"
-          autoComplete="off"
-          value={filters.searchText}
-          onChange={(event) => onChange({ searchText: event.target.value, zoneId: '' })}
-        />
-      </label>
       <SelectFilter
         label="Governorate"
         value={filters.governorateId}
@@ -61,6 +51,16 @@ export default function RecordFilters({ portfolio, filters, onChange, onReset })
       <button className="button button--quiet" onClick={onReset}>
         Reset
       </button>
+      <label className="record-filters__search">
+        Search
+        <input
+          type="search"
+          placeholder="Zone, parcel, description"
+          autoComplete="off"
+          value={filters.searchText}
+          onChange={(event) => onChange({ searchText: event.target.value, zoneId: '' })}
+        />
+      </label>
     </div>
   );
 }
