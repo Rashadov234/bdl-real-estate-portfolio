@@ -7,7 +7,6 @@ import PortfolioSection from './components/portfolio/PortfolioSection.jsx';
 import KeyFiguresSection from './components/KeyFiguresSection.jsx';
 import RecordsSection from './components/records/RecordsSection.jsx';
 import DeedDialog from './components/deed/DeedDialog.jsx';
-import Footer from './components/Footer.jsx';
 import { usePortfolio } from './hooks/usePortfolio.js';
 import { useRecordFilters } from './hooks/useRecordFilters.js';
 
@@ -43,8 +42,6 @@ export default function App() {
         recordFilters={recordFilters}
         onOpenDeed={openDeedFromList}
       />
-
-      <Footer />
 
       <DeedDialog
         deed={openDeed}
