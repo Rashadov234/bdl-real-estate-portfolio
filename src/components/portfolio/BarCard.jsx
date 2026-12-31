@@ -1,10 +1,11 @@
+import { placeName } from '../../i18n/language.js';
 import { formatPercent } from '../../utils/format.js';
 import './BarCard.css';
 
 /**
  * Card with one clickable bar per item.
  *
- * items: [{ id, name, value }], largest first. The first bar is full width.
+ * items: [{ id, name, nameAr, value }], largest first. The first bar is full width.
  */
 export default function BarCard({
   title,
@@ -24,11 +25,12 @@ export default function BarCard({
         {items.map((item) => (
           <button key={item.id} className="bar-card__row" onClick={() => onSelectItem(item)}>
             <span>
-              <b>{item.name}</b>
+              <b>{placeName(item)}</b>
               {getNameSuffix?.(item)}
             </span>
             <b className="tabular-numbers">{formatValue(item.value)}</b>
-            <span className="bar-card__percent tabular-numbers">
+            {/* Left to right in both languages, so "<0.1%" keeps its order in Arabic. */}
+            <span className="bar-card__percent tabular-numbers" dir="ltr">
               {formatPercent(item.value, total)}
             </span>
             <span className="bar-card__track">

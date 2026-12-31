@@ -1,3 +1,5 @@
+import { OTHER_LANGUAGE, otherPlaceName, placeName } from '../../i18n/language.js';
+import { TEXT } from '../../i18n/text.js';
 import { formatNumber } from '../../utils/format.js';
 import { RECORD_COLUMNS } from './recordColumns.js';
 import './RecordsTable.css';
@@ -34,19 +36,19 @@ function ColumnHeader({ column, sort, onSortChange }) {
 function RecordRow({ record, onOpen }) {
   return (
     <tr onClick={onOpen}>
-      <td data-label={COLUMN_LABELS.governorate}>{record.governorate.name}</td>
+      <td data-label={COLUMN_LABELS.governorate}>{placeName(record.governorate)}</td>
       <td data-label={COLUMN_LABELS.district}>
-        {record.district.name}
-        <small lang="ar">{record.district.nameAr}</small>
+        {placeName(record.district)}
+        <small lang={OTHER_LANGUAGE}>{otherPlaceName(record.district)}</small>
       </td>
       <td data-label={COLUMN_LABELS.zone}>
         {/* A click here reaches the row; the button makes it work from the keyboard. */}
-        <button className="records-table__open">{record.zone.name}</button>
-        <small lang="ar">{record.zone.nameAr}</small>
+        <button className="records-table__open">{placeName(record.zone)}</button>
+        <small lang={OTHER_LANGUAGE}>{otherPlaceName(record.zone)}</small>
       </td>
       <td data-label={COLUMN_LABELS.parcel}>{record.parcel}</td>
       <td data-label={COLUMN_LABELS.section}>{record.section}</td>
-      <td data-label={COLUMN_LABELS.type}>{record.type.name}</td>
+      <td data-label={COLUMN_LABELS.type}>{placeName(record.type)}</td>
       <td className="records-table__number" data-label={COLUMN_LABELS.lotArea}>
         {record.lotArea ? formatNumber(record.lotArea) : ''}
       </td>
@@ -86,7 +88,7 @@ export default function RecordsTable({ records, sort, onSortChange, onOpenRecord
           {records.length === 0 && (
             <tr>
               <td colSpan={RECORD_COLUMNS.length}>
-                No records match. Try a shorter search or reset the filters.
+                {TEXT.records.noMatch}
               </td>
             </tr>
           )}

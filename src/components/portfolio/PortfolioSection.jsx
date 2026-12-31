@@ -1,5 +1,7 @@
 import { NEUTRAL_BAR_COLOR, getGovernorateColor } from '../../constants/colors.js';
 import { useIsDarkTheme } from '../../hooks/useIsDarkTheme.js';
+import { placeName } from '../../i18n/language.js';
+import { TEXT } from '../../i18n/text.js';
 import { formatArea, formatNumber } from '../../utils/format.js';
 import { countRecords, sumLandArea } from '../../utils/recordTotals.js';
 import BarCard from './BarCard.jsx';
@@ -20,11 +22,8 @@ function rankItems(items, records, recordKey, getValue) {
 export default function PortfolioSection({ portfolio, onSelectBar }) {
   return (
     <section id="portfolio">
-      <h2>How the portfolio splits</h2>
-      <p>
-        Four ways to divide the same 1,260 records. Click any bar to see those records in the full
-        list.
-      </p>
+      <h2>{TEXT.portfolio.title}</h2>
+      <p>{TEXT.portfolio.intro}</p>
       {portfolio && <BarCards portfolio={portfolio} onSelectBar={onSelectBar} />}
     </section>
   );
@@ -37,13 +36,13 @@ function BarCards({ portfolio, onSelectBar }) {
   const totalRecords = records.length;
   const totalLand = sumLandArea(records);
 
-  const getDistrictName = (zone) => districts.find((d) => d.id === zone.districtId).name;
+  const getDistrictName = (zone) => placeName(districts.find((d) => d.id === zone.districtId));
   const showGovernorate = (governorate) => onSelectBar({ governorateId: governorate.id });
 
   return (
     <div className="portfolio-cards">
       <BarCard
-        title="Records by governorate"
+        title={TEXT.portfolio.recordsByGovernorate}
         items={rankItems(governorates, records, 'governorateId', countRecords)}
         total={totalRecords}
         formatValue={formatNumber}
@@ -51,7 +50,7 @@ function BarCards({ portfolio, onSelectBar }) {
         onSelectItem={showGovernorate}
       />
       <BarCard
-        title="Land area by governorate"
+        title={TEXT.portfolio.landByGovernorate}
         items={rankItems(governorates, records, 'governorateId', sumLandArea)}
         total={totalLand}
         formatValue={formatArea}
@@ -59,7 +58,7 @@ function BarCards({ portfolio, onSelectBar }) {
         onSelectItem={showGovernorate}
       />
       <BarCard
-        title="Records by type"
+        title={TEXT.portfolio.recordsByType}
         items={rankItems(types, records, 'typeId', countRecords)}
         total={totalRecords}
         formatValue={formatNumber}
@@ -67,13 +66,13 @@ function BarCards({ portfolio, onSelectBar }) {
         onSelectItem={(type) => onSelectBar({ typeId: type.id })}
       />
       <BarCard
-        title="Eight biggest zones by land area"
+        title={TEXT.portfolio.biggestZones}
         items={rankItems(zones, records, 'zoneId', sumLandArea).slice(0, BIGGEST_ZONES_COUNT)}
         total={totalLand}
         formatValue={formatArea}
         getColor={() => NEUTRAL_BAR_COLOR}
-        getNameSuffix={(zone) => `, ${getDistrictName(zone)}`}
-        onSelectItem={(zone) => onSelectBar({ zoneId: zone.id, searchText: zone.name })}
+        getNameSuffix={(zone) => `${TEXT.units.listSeparator}${getDistrictName(zone)}`}
+        onSelectItem={(zone) => onSelectBar({ zoneId: zone.id, searchText: placeName(zone) })}
       />
     </div>
   );

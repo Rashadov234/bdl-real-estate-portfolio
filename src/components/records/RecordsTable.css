@@ -85,7 +85,8 @@
   .records-table td,
   .records-table td.records-table__number {
     display: flow-root;
-    padding: 3px 0 3px 8.2em;
+    padding-block: 3px;
+    padding-inline: 8.2em 0;
     border: 0;
     text-align: start;
     white-space: normal;
@@ -93,9 +94,9 @@
 
   .records-table td::before {
     content: attr(data-label);
-    float: left;
+    float: inline-start;
     width: 8em;
-    margin-left: -8.2em;
+    margin-inline-start: -8.2em;
     color: var(--muted);
   }
 
@@ -110,7 +111,7 @@
 
   .records-table td[dir='rtl'] {
     min-width: 0;
-    padding: 3px 0;
+    padding-inline: 0;
     text-align: right;
   }
 

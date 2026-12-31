@@ -1,19 +1,21 @@
 import { NEUTRAL_BAR_COLOR, getGovernorateColor } from '../../constants/colors.js';
-import { formatArea, formatNumber } from '../../utils/format.js';
+import { OTHER_LANGUAGE, otherPlaceName, placeName } from '../../i18n/language.js';
+import { TEXT } from '../../i18n/text.js';
+import { formatArea, formatNumber, formatRecordCount } from '../../utils/format.js';
 import { sumBuiltArea, sumLandArea } from '../../utils/recordTotals.js';
 import './PlaceList.css';
 
 /** Second line, left: the record count, or the land area when the count is already shown. */
 function getFirstNote(records, measure) {
-  if (measure.key === 'records') return `${formatArea(sumLandArea(records))} of land`;
-  return `${formatNumber(records.length)} record${records.length === 1 ? '' : 's'}`;
+  if (measure.key === 'records') return TEXT.landNote(formatArea(sumLandArea(records)));
+  return formatRecordCount(records.length);
 }
 
 /** Second line, right: the built area, or the land area when built area is already shown. */
 function getSecondNote(records, measure) {
-  if (measure.key === 'built') return `${formatArea(sumLandArea(records))} of land`;
+  if (measure.key === 'built') return TEXT.landNote(formatArea(sumLandArea(records)));
   const builtArea = sumBuiltArea(records);
-  return builtArea ? `${formatNumber(builtArea)} m² built` : '';
+  return builtArea ? TEXT.builtNote(formatNumber(builtArea)) : '';
 }
 
 /**
@@ -32,7 +34,7 @@ export default function PlaceList({ places, measure, showsGovernorates, onSelect
       {rows.map((row) => (
         <button key={row.id} className="place-list__row" onClick={() => onSelectPlace(row)}>
           <span>
-            <b>{row.name}</b> <span lang="ar">{row.nameAr}</span>
+            <b>{placeName(row)}</b> <span lang={OTHER_LANGUAGE}>{otherPlaceName(row)}</span>
           </span>
           <b className="place-list__value tabular-numbers">{measure.formatInList(row.value)}</b>
 

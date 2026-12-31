@@ -1,4 +1,19 @@
 .top-bar {
-  height: 30px;
   background: var(--navy);
+}
+
+/* The language link sits at the end of the line: right in English, left in Arabic. */
+.top-bar__content {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1240px;
+  min-height: 30px;
+  margin: auto;
+  padding: 4px 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.top-bar a {
+  color: #fff;
 }

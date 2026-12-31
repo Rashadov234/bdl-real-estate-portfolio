@@ -1,3 +1,5 @@
+import { placeName } from '../../i18n/language.js';
+import { TEXT } from '../../i18n/text.js';
 import './PropertyIllustration.css';
 
 const OUTLINE = { stroke: '#1e3a5f', strokeWidth: 3 };
@@ -259,7 +261,7 @@ export default function PropertyIllustration({ record }) {
       className="property-illustration"
       viewBox="0 0 640 200"
       role="img"
-      aria-label={`Illustration of a ${type.name.toLowerCase()}`}
+      aria-label={TEXT.deed.illustration(placeName(type))}
     >
       <Sky />
       {type.id === 'land-parcel' ? (

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { clamp } from '../../utils/clamp.js';
+import { TEXT } from '../../i18n/text.js';
 import RecordFilters from './RecordFilters.jsx';
 import RecordsTable from './RecordsTable.jsx';
 import { filterRecords, sortRecords } from './filterRecords.js';
@@ -9,11 +10,8 @@ const RECORDS_PER_PAGE = 20;
 export default function RecordsSection({ portfolio, recordFilters, onOpenDeed }) {
   return (
     <section id="records">
-      <h2>All Records</h2>
-      <p>
-        Every record as Banque du Liban published it. Search in English or Arabic, sort by any
-        column, click a row to see its deed.
-      </p>
+      <h2>{TEXT.records.title}</h2>
+      <p>{TEXT.records.intro}</p>
       {portfolio && (
         <RecordsBrowser
           portfolio={portfolio}
@@ -58,21 +56,21 @@ function RecordsBrowser({ portfolio, recordFilters, onOpenDeed }) {
       />
 
       <div className="bottom-bar">
-        <span>{`Page ${pageIndex + 1} of ${pageCount}`}</span>
+        <span>{TEXT.records.page(pageIndex + 1, pageCount)}</span>
         <div className="button-row">
           <button
             className="button button--quiet"
             disabled={pageIndex === 0}
             onClick={() => setPageIndex(pageIndex - 1)}
           >
-            Previous
+            {TEXT.records.previous}
           </button>
           <button
             className="button button--quiet"
             disabled={pageIndex === pageCount - 1}
             onClick={() => setPageIndex(pageIndex + 1)}
           >
-            Next
+            {TEXT.records.next}
           </button>
         </div>
       </div>

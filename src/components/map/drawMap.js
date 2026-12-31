@@ -1,4 +1,5 @@
 import { getGovernorateColor } from '../../constants/colors.js';
+import { IS_ARABIC, placeName } from '../../i18n/language.js';
 import { clamp } from '../../utils/clamp.js';
 import { getDistrictColor } from './districtShading.js';
 import { mapToCanvas } from './mapCamera.js';
@@ -116,7 +117,7 @@ function drawGovernorateLabels(context, options) {
 
     const records = portfolio.records.filter((r) => r.governorateId === governorate.id);
     const value = measure.formatOnMap(measure.getValue(records));
-    const width = getLabelWidth(context, governorate.name, value);
+    const width = getLabelWidth(context, placeName(governorate), value);
 
     const { side, gap = 0, shiftX = 0, shiftY = 0 } = GOVERNORATE_LABEL_PLACEMENT[governorate.id];
     let offsetX = shiftX;
@@ -133,7 +134,7 @@ function drawGovernorateLabels(context, options) {
     );
 
     drawLabel(context, {
-      name: governorate.name,
+      name: placeName(governorate),
       value,
       width,
       ...position,
@@ -162,7 +163,7 @@ function drawDistrictLabels(context, options) {
   labelledShapes.forEach((shape) => {
     const center = mapToCanvas(getCenter(shape.bounds), camera, canvasSize);
     const value = measure.formatOnMap(measure.getValue(shape.records));
-    const width = getLabelWidth(context, shape.name, value);
+    const width = getLabelWidth(context, placeName(shape), value);
     const centerX = clamp(center.x, width / 2 + 2, canvasSize.width - width / 2 - 2);
     let bottom = center.y + LABEL_HEIGHT / 2;
 
@@ -179,7 +180,7 @@ function drawDistrictLabels(context, options) {
 
     const label = { width, ...keepLabelInside({ centerX, bottom, width }, canvasSize) };
     drawnLabels.push(label);
-    drawLabel(context, { name: shape.name, value, ...label, isDark });
+    drawLabel(context, { name: placeName(shape), value, ...label, isDark });
   });
 }
 
@@ -207,6 +208,7 @@ export function drawMap(canvas, options) {
   // Labels are drawn in screen pixels, so that they keep one size at any zoom.
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.textAlign = 'center';
+  context.direction = IS_ARABIC ? 'rtl' : 'ltr';
   context.font = LABEL_FONT;
   if (selection.governorateId) drawDistrictLabels(context, options);
   else drawGovernorateLabels(context, options);

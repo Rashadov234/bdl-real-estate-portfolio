@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { clamp } from '../../utils/clamp.js';
-import { formatArea, formatNumber } from '../../utils/format.js';
+import { placeName } from '../../i18n/language.js';
+import { TEXT } from '../../i18n/text.js';
+import { formatArea, formatNumber, formatRecordCount } from '../../utils/format.js';
 import { sumBuiltArea, sumLandArea } from '../../utils/recordTotals.js';
 import './MapTooltip.css';
 
@@ -12,13 +14,13 @@ function Totals({ records }) {
   return (
     <>
       <br />
-      {`${formatNumber(records.length)} records`}
+      {formatRecordCount(records.length)}
       <br />
-      {`${formatArea(sumLandArea(records))} of land`}
+      {TEXT.landNote(formatArea(sumLandArea(records)))}
       {builtArea > 0 && (
         <>
           <br />
-          {`${formatNumber(builtArea)} m² built`}
+          {TEXT.builtNote(formatNumber(builtArea))}
         </>
       )}
     </>
@@ -31,7 +33,7 @@ function TooltipContent({ portfolio, shape, showsGovernorate }) {
   if (showsGovernorate) {
     return (
       <>
-        <b>{governorate.name}</b>
+        <b>{placeName(governorate)}</b>
         <Totals records={portfolio.records.filter((r) => r.governorateId === governorate.id)} />
       </>
     );
@@ -40,17 +42,17 @@ function TooltipContent({ portfolio, shape, showsGovernorate }) {
   if (!shape.districtId) {
     return (
       <>
-        <b>{shape.name}</b>
+        <b>{placeName(shape)}</b>
         <br />
-        No records
+        {TEXT.map.noRecords}
       </>
     );
   }
 
   return (
     <>
-      <b>{shape.name}</b>
-      {`, ${governorate.name}`}
+      <b>{placeName(shape)}</b>
+      {`${TEXT.units.listSeparator}${placeName(governorate)}`}
       <Totals records={shape.records} />
     </>
   );

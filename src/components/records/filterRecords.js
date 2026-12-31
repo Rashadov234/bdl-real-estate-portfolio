@@ -1,3 +1,4 @@
+import { compareNames } from '../../i18n/language.js';
 import { normalizeText } from '../../utils/normalizeText.js';
 import { RECORD_COLUMNS } from './recordColumns.js';
 
@@ -24,8 +25,8 @@ export function sortRecords(records, { columnKey, isDescending }) {
     const valueA = column.getSortValue(a);
     const valueB = column.getSortValue(b);
     if (column.isNumber) return valueA - valueB;
-    // `numeric` puts parcel 9 before parcel 10.
-    return valueA.localeCompare(valueB, undefined, { numeric: true });
+    // Puts parcel 9 before parcel 10.
+    return compareNames(valueA, valueB);
   }
 
   return [...records].sort((a, b) => {

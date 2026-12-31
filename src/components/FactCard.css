@@ -45,3 +45,8 @@
     font-size: 14px;
   }
 }
+
+/* In Arabic the line fades from right to left. */
+:root[dir='rtl'] .fact-card::before {
+  background: linear-gradient(to left, var(--card-color), transparent);
+}

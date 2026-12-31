@@ -51,6 +51,7 @@ export function preparePortfolio(data, districtShapes) {
           district.name,
           district.nameAr,
           type.name,
+          type.nameAr,
           record.parcel,
           record.description,
         ].join(' '),

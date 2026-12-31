@@ -79,7 +79,8 @@ h2 {
 h2::before {
   content: '';
   position: absolute;
-  inset: 0.14em auto 0.14em 0;
+  inset-block: 0.14em;
+  inset-inline-start: 0;
   width: 4px;
   border-radius: 4px;
   background: linear-gradient(#0c9fc1, #5bb2c6);

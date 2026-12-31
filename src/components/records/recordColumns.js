@@ -1,29 +1,46 @@
+import { placeName } from '../../i18n/language.js';
+import { TEXT } from '../../i18n/text.js';
+
+const { columns } = TEXT.records;
+
 // The columns of the "All Records" table, in order.
-// Numbers sort from largest to smallest first, text from A to Z.
+// Numbers sort from largest to smallest first, text in alphabetical order.
 export const RECORD_COLUMNS = [
-  { key: 'governorate', label: 'Governorate', getSortValue: (record) => record.governorate.name },
-  { key: 'district', label: 'District', getSortValue: (record) => record.district.name },
-  { key: 'zone', label: 'Cadastral zone', getSortValue: (record) => record.zone.name },
-  { key: 'parcel', label: 'Parcel', getSortValue: (record) => record.parcel },
-  { key: 'section', label: 'Section', getSortValue: (record) => record.section },
-  { key: 'type', label: 'Type', getSortValue: (record) => record.type.name },
+  {
+    key: 'governorate',
+    label: columns.governorate,
+    getSortValue: (record) => placeName(record.governorate),
+  },
+  {
+    key: 'district',
+    label: columns.district,
+    getSortValue: (record) => placeName(record.district),
+  },
+  { key: 'zone', label: columns.zone, getSortValue: (record) => placeName(record.zone) },
+  { key: 'parcel', label: columns.parcel, getSortValue: (record) => record.parcel },
+  { key: 'section', label: columns.section, getSortValue: (record) => record.section },
+  { key: 'type', label: columns.type, getSortValue: (record) => placeName(record.type) },
   {
     key: 'lotArea',
-    label: 'Lot area (m²)',
+    label: columns.lotArea,
     getSortValue: (record) => record.lotArea,
     isNumber: true,
   },
   {
     key: 'builtArea',
-    label: 'Built (m²)',
+    label: columns.builtArea,
     getSortValue: (record) => record.builtArea,
     isNumber: true,
   },
   {
     key: 'shares',
-    label: 'Shares / 2,400',
+    label: columns.shares,
     getSortValue: (record) => record.shares,
     isNumber: true,
   },
-  { key: 'description', label: 'Description', getSortValue: (record) => record.description },
+  {
+    key: 'description',
+    label: columns.description,
+    getSortValue: (record) => record.description,
+  },
 ];

@@ -1,3 +1,5 @@
+import { compareNames, placeName } from '../../i18n/language.js';
+import { TEXT } from '../../i18n/text.js';
 import './RecordFilters.css';
 
 function SelectFilter({ label, value, options, onChange }) {
@@ -5,10 +7,10 @@ function SelectFilter({ label, value, options, onChange }) {
     <label>
       {label}
       <select value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="">All</option>
+        <option value="">{TEXT.records.all}</option>
         {options.map((option) => (
           <option key={option.id} value={option.id}>
-            {option.name}
+            {placeName(option)}
           </option>
         ))}
       </select>
@@ -17,10 +19,10 @@ function SelectFilter({ label, value, options, onChange }) {
 }
 
 export default function RecordFilters({ portfolio, filters, onChange, onReset }) {
-  // Only the districts of the chosen governorate, from A to Z.
+  // Only the districts of the chosen governorate, in alphabetical order.
   const districtOptions = portfolio.districts
     .filter((d) => !filters.governorateId || d.governorateId === filters.governorateId)
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => compareNames(placeName(a), placeName(b)));
 
   function changeGovernorate(governorateId) {
     const district = portfolio.districts.find((d) => d.id === filters.districtId);
@@ -31,31 +33,31 @@ export default function RecordFilters({ portfolio, filters, onChange, onReset })
   return (
     <div className="record-filters">
       <SelectFilter
-        label="Governorate"
+        label={TEXT.records.governorate}
         value={filters.governorateId}
         options={portfolio.governorates}
         onChange={changeGovernorate}
       />
       <SelectFilter
-        label="District"
+        label={TEXT.records.district}
         value={filters.districtId}
         options={districtOptions}
         onChange={(districtId) => onChange({ districtId })}
       />
       <SelectFilter
-        label="Type"
+        label={TEXT.records.type}
         value={filters.typeId}
         options={portfolio.types}
         onChange={(typeId) => onChange({ typeId })}
       />
       <button className="button button--quiet" onClick={onReset}>
-        Reset
+        {TEXT.records.reset}
       </button>
       <label className="record-filters__search">
-        Search
+        {TEXT.records.search}
         <input
           type="search"
-          placeholder="Zone, parcel, description"
+          placeholder={TEXT.records.searchPlaceholder}
           autoComplete="off"
           value={filters.searchText}
           onChange={(event) => onChange({ searchText: event.target.value, zoneId: '' })}

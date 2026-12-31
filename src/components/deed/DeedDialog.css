@@ -59,7 +59,7 @@
 .deed__close {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   width: 44px;
   height: 44px;
   border: 0;
